@@ -1,0 +1,73 @@
+Current Mongosh Log ID:	6b27b770f1dbbb5e050c44e7
+Connecting to:		mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&authSource=admin&appName=mongosh+2.14.4
+Using MongoDB:		7.0.50
+Using Mongosh:		2.14.4
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-20T09:24:21.283+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-12-20T09:24:22.070+00:00: For customers running MongoDB 7.0, we suggest changing the contents of the following sysfsFile
+------
+
+test> 
+test> 
+test> switched to db olist_bench
+olist_bench> 
+olist_bench> 
+olist_bench> | | | | Uncaught MongoServerError[Location51003]: User "readonly_user@olist_bench" already exists
+olist_bench> 
+olist_bench> 
+olist_bench> | | | | | | | | | Uncaught MongoServerError[Location31254]: Invalid pipeline for view olist_bench.orders_embedded_public :: caused by :: Invalid $project :: caused by :: Cannot do exclusion on field payments in inclusion projection
+olist_bench> 
+olist_bench> 
+olist_bench> | | { ok: 1 }
+olist_bench> 
+olist_bench> Users:
+
+olist_bench> {
+  users: [
+    {
+      _id: 'olist_bench.benchuser',
+      userId: UUID('d5df0047-5521-4a37-947c-096226e6bd2a'),
+      user: 'benchuser',
+      db: 'olist_bench',
+      roles: [
+        {
+          role: 'readWrite',
+          db: 'olist_bench'
+        }
+      ],
+      mechanisms: [
+        'SCRAM-SHA-1',
+        'SCRAM-SHA-256'
+      ]
+    },
+    {
+      _id: 'olist_bench.readonly_user',
+      userId: UUID('294ded0e-2eb8-45de-81e6-03d085291f03'),
+      user: 'readonly_user',
+      db: 'olist_bench',
+      roles: [
+        {
+          role: 'read',
+          db: 'olist_bench'
+        }
+      ],
+      mechanisms: [
+        'SCRAM-SHA-1',
+        'SCRAM-SHA-256'
+      ]
+    }
+  ],
+  ok: 1
+}
+
+olist_bench> Views:
+
+olist_bench> [
+  'orders_ref_public'
+]
+
+olist_bench> 
