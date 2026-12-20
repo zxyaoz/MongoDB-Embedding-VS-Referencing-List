@@ -1,0 +1,3 @@
+schema,query,mean_ms,median_ms
+embedded,order_full_fetch,19.185,19.125
+referenced,order_full_fetch,81.193,80.565

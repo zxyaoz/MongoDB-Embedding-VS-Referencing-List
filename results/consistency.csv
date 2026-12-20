@@ -1,0 +1,4 @@
+schema,target,docs_modified,duplication_risk,note,product_id,items_ref_occurrences,orders_embedded_occurrences
+referenced,products_ref,1,low,,,,
+embedded,orders_embedded,431,high,,,,
+,,,,counts,aca2eb7d00ea1a7b8ebd4e68314663af,527,431
