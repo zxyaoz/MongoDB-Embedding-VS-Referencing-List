@@ -1,0 +1,33 @@
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo-bench
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    command: ["mongod", "--bind_ip_all"]
+    networks:
+      - bench-net
+
+  python:
+    build: .
+    container_name: python-bench
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    depends_on:
+      - mongo
+    networks:
+      - bench-net
+    command: ["tail", "-f", "/dev/null"]
+
+volumes:
+  mongo_data:
+
+networks:
+  bench-net:
