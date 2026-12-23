@@ -2,6 +2,9 @@
 
 use olist_bench
 
+// Drop existing user if present
+try { db.dropUser("readonly_user") } catch (e) {}
+
 // 1. Create a read-only user (least privilege)
 db.createUser({
   user: "readonly_user",
@@ -9,19 +12,22 @@ db.createUser({
   roles: [ { role: "read", db: "olist_bench" } ]
 })
 
-// 2. Field-level redaction view on embedded (hide payment details)
+// Drop views if present
+try { db.orders_embedded_public.drop() } catch (e) {}
+try { db.orders_ref_public.drop() } catch (e) {}
+
+// 2. Field-level redaction view on embedded
+//    (inclusion-only projection: payments and reviews are simply omitted)
 db.createView("orders_embedded_public", "orders_embedded", [
   { $project: {
       "order_id": 1,
       "order_status": 1,
       "customer.customer_city": 1,
-      "items.product_id": 1,
-      "payments": 0,     // hide payment info
-      "reviews": 0
+      "items.product_id": 1
   }}
 ])
 
-// 3. Equivalent view on referenced (join required)
+// 3. Equivalent view on referenced
 db.createView("orders_ref_public", "orders_ref", [
   { $project: { "order_id": 1, "order_status": 1, "customer_id": 1 } }
 ])
