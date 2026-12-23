@@ -117,7 +117,7 @@ print("throughput:", write_rows)
 # --- Scalability: latency at increasing N (10k, 50k, full) ---
 # We simulate tiers by limiting the number of orders fetched per timed batch
 def scalability():
-    sizes = [10000, 50000, len(order_ids)]
+    sizes = [1000, 10000, 50000]
     rows = []
     for n in sizes:
         sample = order_ids[:min(n, len(order_ids))]

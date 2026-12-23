@@ -22,8 +22,9 @@ ax = th.set_index("schema")["docs_per_sec"].plot(kind="bar", title="Write Throug
 ax.set_ylabel("Orders/sec")
 plt.tight_layout(); plt.savefig(FIG/"throughput.png"); plt.close()
 
-# 4. Scalability line chart
+# 4. Scalability line chart (sorted by tier)
 sc = pd.read_csv(OUT/"scalability.csv")
+sc = sc.sort_values("tier")
 ax = sc.set_index("tier")[["embedded_ms","referenced_ms"]].plot(kind="line", marker="o", title="Scalability")
 ax.set_ylabel("Query batch time (ms)"); ax.set_xlabel("Orders in tier")
 plt.tight_layout(); plt.savefig(FIG/"scalability.png"); plt.close()
