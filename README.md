@@ -41,3 +41,27 @@ See `docs/environment.txt` for full hardware/software details.
 
 ```bash
 docker compose up -d --build
+
+### Reproduce the Results
+
+```bash
+# 1. Inspect and prepare data
+docker exec -it python-bench python src/prepare_data.py
+
+# 2. Load embedded schema (orders with embedded items/payments/reviews)
+docker exec -it python-bench python src/load_embedded.py
+
+# 3. Load referenced schema (six normalized collections)
+docker exec -it python-bench python src/load_referenced.py
+
+# 4. Run benchmarks (latency, storage, throughput, scalability)
+docker exec -it python-bench python src/benchmark.py
+
+# 5. Run consistency test
+docker exec -it python-bench python src/consistency_test.py
+
+# 6. Access control demo (RBAC + field-level views)
+docker exec -i mongo-bench mongosh -u admin -p admin123 --authenticationDatabase admin < src/access_control_demo.js
+
+# 7. Generate figures
+docker exec -it python-bench python src/plot_results.py
