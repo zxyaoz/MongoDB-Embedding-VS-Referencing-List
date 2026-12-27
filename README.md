@@ -64,5 +64,20 @@ docker exec -i mongo-bench mongosh -u admin -p admin123 --authenticationDatabase
 
 # 7. Generate figures
 docker exec -it python-bench python src/plot_results.py
+```
+## Verification
 
+After running the pipeline, you should see these key outputs:
+
+| Check | Expected result |
+|---|---|
+| Embedded documents loaded | about 99,441 |
+| Referenced collections | 6 collections with about 99k–112k documents each |
+| Q1 mean latency | embedded about 19.9 ms, referenced about 80.5 ms |
+| Storage size | embedded about 47 MB, referenced about 66 MB |
+| Write throughput | embedded about 167k/sec, referenced about 35k/sec |
+| Product update propagation | 431 documents (embedded), 1 document (referenced) |
+| Access control demo | readonly_user created, two views created, no errors |
+
+If your numbers fall within about 5% of these values, the setup is working.
 
