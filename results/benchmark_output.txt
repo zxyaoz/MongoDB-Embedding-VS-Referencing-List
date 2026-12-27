@@ -1,0 +1,9 @@
+Sampled orders: 1000
+embedded mean ms: 23.317 median: 22.752
+referenced mean ms: 89.155 median: 87.061
+storage: [{'schema': 'embedded', 'size_mb': 36.95}, {'schema': 'referenced', 'size_mb': 65.71}]
+throughput: [{'schema': 'embedded', 'orders': 5000, 'seconds': 0.031, 'docs_per_sec': 159064.9}, {'schema': 'referenced', 'orders': 5000, 'seconds': 0.153, 'docs_per_sec': 32627.8}]
+tier 1000 embedded 52.747 ref 221.209
+tier 10000 embedded 43.06 ref 186.71
+tier 50000 embedded 59.648 ref 164.049
+DONE. CSVs in results/

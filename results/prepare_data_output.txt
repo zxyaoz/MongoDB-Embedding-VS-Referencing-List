@@ -1,0 +1,16 @@
+orders: (99441, 8)
+items: (112650, 7)
+payments: (103886, 5)
+reviews: (99224, 7)
+customers: (99441, 5)
+products: (32951, 9)
+sellers: (3095, 4)
+
+Orders with items: 98666
+Orders with payments: 99440
+Orders with reviews: 98673
+
+Sample order_id: e481f51cbdc54678b7cc49136f2d6af7
+items for it: 1
+payments for it: 3
+reviews for it: 1
