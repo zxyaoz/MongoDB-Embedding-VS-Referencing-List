@@ -38,12 +38,11 @@ See `docs/environment.txt` for full hardware/software details.
 ---
 
 ## Setup
-
 ```bash
 docker compose up -d --build
+```
 
-### Reproduce the Results
-
+## Reproduce the Results
 ```bash
 # 1. Inspect and prepare data
 docker exec -it python-bench python src/prepare_data.py
@@ -65,3 +64,5 @@ docker exec -i mongo-bench mongosh -u admin -p admin123 --authenticationDatabase
 
 # 7. Generate figures
 docker exec -it python-bench python src/plot_results.py
+
+
