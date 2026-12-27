@@ -1,4 +1,4 @@
-Current Mongosh Log ID:	6b2bd0c6a8bbd0c9ee64de6f
+Current Mongosh Log ID:	6b30ea6d47fb204cb0a8e2d7
 Connecting to:		mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&authSource=admin&appName=mongosh+2.14.4
 Using MongoDB:		7.0.50
 Using Mongosh:		2.14.4
@@ -54,7 +54,7 @@ olist_bench> {
     },
     {
       _id: 'olist_bench.readonly_user',
-      userId: UUID('2ef186ce-228b-4969-b165-cbea654ec105'),
+      userId: UUID('b0f6cdc0-7334-4677-b3b7-e70daa23f23e'),
       user: 'readonly_user',
       db: 'olist_bench',
       roles: [
